@@ -1,0 +1,41 @@
+{
+  "images": {
+    "player_idle": { "src": "./assets/images/player/player_idle.png", "frames": 1, "frameWidth": 0, "frameHeight": 0, "fps": 8 },
+    "player_move_left": { "src": "./assets/images/player/player_move_left.png", "frames": 1, "frameWidth": 0, "frameHeight": 0, "fps": 10 },
+    "player_move_right": { "src": "./assets/images/player/player_move_right.png", "frames": 1, "frameWidth": 0, "frameHeight": 0, "fps": 10 },
+    "player_catch": { "src": "./assets/images/player/player_catch.png", "frames": 1, "frameWidth": 0, "frameHeight": 0, "fps": 12 },
+    "player_hit": { "src": "./assets/images/player/player_hit.png", "frames": 1, "frameWidth": 0, "frameHeight": 0, "fps": 12 },
+
+    "obj_golden_exam": { "src": "./assets/images/objects/obj_golden_exam.png" },
+    "obj_pencil": { "src": "./assets/images/objects/obj_pencil.png" },
+    "obj_notebook": { "src": "./assets/images/objects/obj_notebook.png" },
+    "obj_calculator": { "src": "./assets/images/objects/obj_calculator.png" },
+    "obj_study_notes": { "src": "./assets/images/objects/obj_study_notes.png" },
+    "obj_perfect_badge": { "src": "./assets/images/objects/obj_perfect_badge.png" },
+
+    "obj_failed_exam": { "src": "./assets/images/objects/obj_failed_exam.png" },
+    "obj_homework_stack": { "src": "./assets/images/objects/obj_homework_stack.png" },
+    "obj_broken_alarm": { "src": "./assets/images/objects/obj_broken_alarm.png" },
+    "obj_red_warning": { "src": "./assets/images/objects/obj_red_warning.png" },
+    "obj_unexpected_exam": { "src": "./assets/images/objects/obj_unexpected_exam.png" },
+
+    "bg_gameplay": { "src": "./assets/images/bg_gameplay.png" },
+    "bg_menu": { "src": "./assets/images/bg_menu.png" },
+    "ui_life_full": { "src": "./assets/images/ui/ui_life_full.png" },
+    "ui_life_empty": { "src": "./assets/images/ui/ui_life_empty.png" },
+    "ui_button_primary": { "src": "./assets/images/ui/ui_button_primary.png" },
+    "ui_button_secondary": { "src": "./assets/images/ui/ui_button_secondary.png" },
+    "ui_score_badge": { "src": "./assets/images/ui/ui_score_badge.png" },
+    "ui_gameover_banner": { "src": "./assets/images/ui/ui_gameover_banner.png" },
+
+    "fx_sparkle": { "src": "./assets/images/fx/fx_sparkle.png" },
+    "fx_hit_burst": { "src": "./assets/images/fx/fx_hit_burst.png" }
+  },
+  "audio": {
+    "bgm": { "src": "./assets/audio/bgm.wav", "loop": true },
+    "catch": { "src": "./assets/audio/catch.wav", "loop": false },
+    "negative_hit": { "src": "./assets/audio/negative_hit.wav", "loop": false },
+    "game_over": { "src": "./assets/audio/game_over.wav", "loop": false },
+    "ui_click": { "src": "./assets/audio/ui_click.wav", "loop": false }
+  }
+}

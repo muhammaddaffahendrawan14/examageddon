@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EXAMAGEDDON — 2D Exam Survival Arcade</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main id="game-stage" class="game-stage" aria-label="EXAMAGEDDON Game Stage">
+      <canvas id="game-canvas" class="game-canvas"></canvas>
+
+      <!-- Loading Screen -->
+      <section id="loading-screen" class="overlay-screen" aria-label="Loading Screen">
+        <div class="paper-panel compact-panel">
+          <h1 class="brand-title">EXAMAGEDDON</h1>
+          <p id="loading-text" class="panel-subtitle">Checking assets...</p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div id="loading-bar-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Menu -->
+      <section id="menu-screen" class="overlay-screen is-hidden" aria-label="Main Menu">
+        <div class="paper-panel menu-panel">
+          <div class="menu-header">
+            <h1 class="brand-title">EXAMAGEDDON</h1>
+            <p class="panel-subtitle">Catch every passing supply. Dodge every academic disaster.</p>
+          </div>
+
+          <div class="menu-record-bar">
+            <span class="record-label-wrap">
+              <img id="menu-score-badge" class="ui-badge-icon is-hidden" alt="" />
+              <span class="record-label">Best Score</span>
+            </span>
+            <strong id="menu-high-score" class="record-value">0</strong>
+          </div>
+
+          <nav class="menu-actions" aria-label="Main Menu Actions">
+            <button id="play-btn" class="btn btn-primary btn-lg" type="button">Play</button>
+            <button id="how-to-play-btn" class="btn btn-secondary" type="button">How to Play</button>
+            <button id="leaderboard-btn" class="btn btn-secondary" type="button">Leaderboard</button>
+            <button id="settings-btn" class="btn btn-secondary" type="button">Settings</button>
+          </nav>
+
+          <div class="menu-footer">
+            <button id="asset-status-btn" class="status-pill is-warning" type="button">
+              Checking asset status...
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- In-Game HUD -->
+      <header id="hud-layer" class="hud-layer is-hidden" aria-label="Game HUD">
+        <div class="hud-group">
+          <div class="hud-stat hud-stat-score">
+            <img id="hud-score-badge" class="ui-badge-icon is-hidden" alt="" />
+            <div>
+              <span class="hud-label">Score</span>
+              <strong id="hud-score" class="hud-value">0</strong>
+            </div>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">Best</span>
+            <strong id="hud-high-score" class="hud-value">0</strong>
+          </div>
+          <div class="hud-stat hud-wave">
+            <span class="hud-label">Pace</span>
+            <strong id="hud-level" class="hud-value">Wave 1</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-lives" class="hud-lives" aria-label="Remaining Lives"></div>
+          <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (P / Esc)">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+              <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls" class="touch-controls is-hidden" aria-label="Touch Movement Controls">
+        <button id="touch-left-btn" class="touch-btn" type="button" aria-label="Move Left">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button id="touch-right-btn" class="touch-btn" type="button" aria-label="Move Right">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pause Overlay -->
+      <section id="pause-overlay" class="overlay-screen overlay-dim is-hidden" aria-label="Game Paused">
+        <div class="paper-panel compact-panel">
+          <h2 class="panel-title">Paused</h2>
+          <p class="panel-subtitle">Take a breath before the next exam sheet drops.</p>
+          <div class="stack-actions">
+            <button id="resume-btn" class="btn btn-primary" type="button">Resume</button>
+            <button id="pause-settings-btn" class="btn btn-secondary" type="button">Settings</button>
+            <button id="pause-restart-btn" class="btn btn-secondary" type="button">Restart</button>
+            <button id="pause-menu-btn" class="btn btn-ghost" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Screen -->
+      <section id="gameover-screen" class="overlay-screen overlay-dim is-hidden" aria-label="Game Over Screen">
+        <div class="paper-panel gameover-panel">
+          <div class="gameover-banner-wrap">
+            <img id="gameover-banner-img" class="gameover-banner-img is-hidden" alt="" />
+          </div>
+          <div class="gameover-header">
+            <h2 class="panel-title title-danger">Game Over</h2>
+            <span id="new-record-badge" class="record-badge is-hidden">New High Score</span>
+          </div>
+
+          <div class="score-summary-grid">
+            <div class="summary-box">
+              <span class="summary-label">Final Score</span>
+              <strong id="final-score" class="summary-value">0</strong>
+            </div>
+            <div class="summary-box">
+              <span class="summary-label">Highest Score</span>
+              <strong id="final-high-score" class="summary-value">0</strong>
+            </div>
+          </div>
+
+          <form id="lb-submit-form" class="submit-form" novalidate>
+            <label for="lb-username-input" class="input-label">Submit to Online Leaderboard</label>
+            <div class="submit-row">
+              <input
+                id="lb-username-input"
+                class="text-input"
+                type="text"
+                minlength="2"
+                maxlength="20"
+                placeholder="Student name (2-20 chars)"
+                autocomplete="nickname"
+              />
+              <button id="lb-submit-btn" class="btn btn-accent" type="submit">Save Score</button>
+            </div>
+            <p id="lb-submit-status" class="submit-status"></p>
+          </form>
+
+          <div class="gameover-actions">
+            <button id="play-again-btn" class="btn btn-primary" type="button">Play Again</button>
+            <button id="gameover-leaderboard-btn" class="btn btn-secondary" type="button">Leaderboard</button>
+            <button id="gameover-menu-btn" class="btn btn-ghost" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Play Modal -->
+      <div id="howto-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+        <div class="paper-panel modal-panel">
+          <div class="modal-header">
+            <h2 id="howto-title" class="panel-title">How to Play</h2>
+            <button class="icon-btn icon-btn-dark" type="button" data-close-modal aria-label="Close How to Play">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div class="guide-block">
+              <h3>Controls &amp; Rules</h3>
+              <p>
+                Move left and right using <strong>Arrow Keys</strong> or <strong>A / D</strong> on desktop, or touch/drag and use the on-screen arrows on mobile. You start with <strong>3 lives</strong>. Missing a positive item or catching a negative hazard costs <strong>1 life</strong>.
+              </p>
+            </div>
+
+            <div class="guide-columns">
+              <div class="guide-block">
+                <h3>Catch These (Positive)</h3>
+                <ul id="positive-guide-list" class="guide-list"></ul>
+              </div>
+              <div class="guide-block">
+                <h3>Avoid These (Hazards)</h3>
+                <ul id="negative-guide-list" class="guide-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Modal -->
+      <div id="settings-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="paper-panel modal-panel compact-modal">
+          <div class="modal-header">
+            <h2 id="settings-title" class="panel-title">Settings</h2>
+            <button class="icon-btn icon-btn-dark" type="button" data-close-modal aria-label="Close Settings">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body settings-body">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="music-volume-slider">Background Music Volume</label>
+                <span id="music-volume-value" class="slider-value">70%</span>
+              </div>
+              <input id="music-volume-slider" class="range-input" type="range" min="0" max="100" value="70" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="sfx-volume-slider">Sound Effects Volume</label>
+                <span id="sfx-volume-value" class="slider-value">85%</span>
+              </div>
+              <input id="sfx-volume-slider" class="range-input" type="range" min="0" max="100" value="85" />
+            </div>
+
+            <div class="settings-mute-row">
+              <button id="mute-toggle-btn" class="btn btn-secondary" type="button" aria-pressed="false">
+                Audio: Unmuted
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Modal -->
+      <div id="leaderboard-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="paper-panel modal-panel">
+          <div class="modal-header">
+            <h2 id="lb-title" class="panel-title">Top 10 Leaderboard</h2>
+            <button class="icon-btn icon-btn-dark" type="button" data-close-modal aria-label="Close Leaderboard">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <p id="leaderboard-status" class="leaderboard-status"></p>
+            <ol id="leaderboard-list" class="leaderboard-list"></ol>
+
+            <div id="leaderboard-setup-guide" class="setup-guide is-hidden">
+              <h3>Supabase Configuration Required</h3>
+              <p>
+                Add your project <code>url</code> and <code>anonKey</code> in <code>src/config/supabaseConfig.js</code> and create the <code>examageddon_leaderboard</code> table (see <code>README.md</code>).
+              </p>
+            </div>
+
+            <div class="modal-footer-actions">
+              <button id="leaderboard-retry-btn" class="btn btn-secondary is-hidden" type="button">Retry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Missing Asset Checklist Modal -->
+      <div id="assets-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="assets-title">
+        <div class="paper-panel modal-panel">
+          <div class="modal-header">
+            <h2 id="assets-title" class="panel-title">Provided Asset Checklist</h2>
+            <button class="icon-btn icon-btn-dark" type="button" data-close-modal aria-label="Close Asset Checklist">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <p class="panel-subtitle">
+              Place your visual and audio files in <code>assets/</code> and map their file paths inside <code>assets/manifest.json</code>. Unmapped slots use minimal hitbox markers with zero generated art or audio.
+            </p>
+            <ul id="asset-missing-list" class="asset-list"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
